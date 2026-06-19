@@ -141,7 +141,7 @@ FSCSHandlers::ReparentSCSComponent(const FString &BlueprintPath,
     Stack.Add(A);
     while (Stack.Num() > 0) {
 #if ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 4
-      USCS_Node *Cur = Stack.Pop(EAllowShrinking::No);
+      USCS_Node *Cur = Stack.Pop(MCP_ALLOW_SHRINKING_NO);
 #else
       USCS_Node *Cur = Stack.Pop(false);
 #endif

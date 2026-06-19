@@ -331,3 +331,27 @@
 #else
 #define MCP_ASSET_DATA_GET_OBJECT_PATH(AssetData) (AssetData).ObjectPath.ToString()
 #endif
+
+// =============================================================================
+// EAllowShrinking API Compatibility (UE <= 5.4 vs 5.5+)
+// =============================================================================
+// UE <= 5.4: container/string "shrink" args are bool bAllowShrinking
+// UE 5.5+   : replaced by the scoped enum EAllowShrinking
+#if ENGINE_MAJOR_VERSION > 5 || (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 5)
+  #define MCP_ALLOW_SHRINKING_NO EAllowShrinking::No
+#else
+  #define MCP_ALLOW_SHRINKING_NO false
+#endif
+
+// =============================================================================
+// Niagara AudioSpectrum DataInterface Compatibility (UE <= 5.3)
+// =============================================================================
+// UNiagaraDataInterfaceAudioSpectrum's generated vtable helper fails to compile
+// under unity builds on UE 5.0-5.3 (the class is not seen as UObject-derived at
+// that point). Gate the AudioSpectrum DI off on those versions; all other DIs
+// (SkeletalMesh/StaticMesh/Spline/CollisionQuery) are unaffected.
+#if ENGINE_MAJOR_VERSION > 5 || (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 4)
+  #define MCP_HAS_NIAGARA_AUDIOSPECTRUM_DI 1
+#else
+  #define MCP_HAS_NIAGARA_AUDIOSPECTRUM_DI 0
+#endif

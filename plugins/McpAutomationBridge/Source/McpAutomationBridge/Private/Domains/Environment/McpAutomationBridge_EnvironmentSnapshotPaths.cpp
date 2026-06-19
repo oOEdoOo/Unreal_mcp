@@ -1,6 +1,7 @@
 #include "Domains/Environment/McpAutomationBridge_EnvironmentSnapshotPaths.h"
 
 #include "Domains/Environment/McpAutomationBridge_EnvironmentHandlersShared.h"
+#include "Core/Compatibility/McpVersionCompatibility.h"   // MCP_ALLOW_SHRINKING_NO (跨版本)
 #include "Misc/Paths.h"
 
 #if WITH_EDITOR
@@ -16,7 +17,7 @@ bool NormalizeSnapshotRelativePath(FString &Path)
 {
     Path = Path.TrimStartAndEnd();
     Path.ReplaceInline(TEXT("\\"), TEXT("/"));
-    while (Path.StartsWith(TEXT("./"))) Path.RightChopInline(2, EAllowShrinking::No);
+    while (Path.StartsWith(TEXT("./"))) Path.RightChopInline(2, MCP_ALLOW_SHRINKING_NO);
     if (Path.Equals(TEXT("/Temp"), ESearchCase::IgnoreCase))
     {
         Path = TEXT("temp");
@@ -50,7 +51,7 @@ bool IsWindowsReservedFilename(const FString &Filename)
     int32 ExtensionIndex = INDEX_NONE;
     if (Basename.FindChar(TEXT('.'), ExtensionIndex))
     {
-        Basename.LeftInline(ExtensionIndex, EAllowShrinking::No);
+        Basename.LeftInline(ExtensionIndex, MCP_ALLOW_SHRINKING_NO);
     }
     Basename.TrimEndInline();
     while (Basename.RemoveFromEnd(TEXT("."))) Basename.TrimEndInline();

@@ -11,7 +11,7 @@
 #include "PhysicsEngine/BodySetup.h"
 #include "PhysicsEngine/PhysicsAsset.h"
 #include "ReferenceSkeleton.h"
-#if ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 5
+#if __has_include("PhysicsEngine/SkeletalBodySetup.h")   // 5.4+ 拆分独立头；5.0-5.3 由 PhysicsAsset.h 提供
 #include "PhysicsEngine/SkeletalBodySetup.h"
 #endif
 

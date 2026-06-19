@@ -6,7 +6,9 @@
 #include "Foundation/HandlerUtils/McpHandlerUtils.h"
 #include "PhysicsEngine/PhysicsAsset.h"
 #include "PhysicsEngine/PhysicsConstraintTemplate.h"
+#if __has_include("PhysicsEngine/SkeletalBodySetup.h")   // 5.4+ 拆分独立头；5.3 由 PhysicsAsset.h 提供
 #include "PhysicsEngine/SkeletalBodySetup.h"
+#endif
 
 #if WITH_EDITOR
 using namespace McpSkeletonHandlers;

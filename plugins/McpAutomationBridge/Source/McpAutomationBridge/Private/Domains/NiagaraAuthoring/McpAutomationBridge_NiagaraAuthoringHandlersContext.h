@@ -36,7 +36,9 @@
 #include "NiagaraComponent.h"
 #include "NiagaraConstants.h"
 #include "NiagaraDataInterface.h"
+#if MCP_HAS_NIAGARA_AUDIOSPECTRUM_DI          // UE 5.0-5.3 下该 DI 的 generated vtable 编不过，见兼容头
 #include "NiagaraDataInterfaceAudioSpectrum.h"
+#endif
 #include "NiagaraDataInterfaceCollisionQuery.h"
 #include "NiagaraDataInterfaceSpline.h"
 #include "NiagaraEditorModule.h"

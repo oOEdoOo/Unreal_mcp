@@ -76,6 +76,7 @@ static bool AddSplineDI(FActionContext& Context)
     return FinishDataInterfaceAction(Context, System, TEXT("Spline"), ParamName, AddDataInterfaceUserParameter(System, ParamName, UNiagaraDataInterfaceSpline::StaticClass()), TEXT("Added Spline data interface."), TEXT("Spline DI added."));
 }
 
+#if MCP_HAS_NIAGARA_AUDIOSPECTRUM_DI          // UE 5.0-5.3 下不可用，见兼容头说明
 static bool AddAudioSpectrumDI(FActionContext& Context)
 {
     UNiagaraSystem* System = nullptr;
@@ -87,6 +88,7 @@ static bool AddAudioSpectrumDI(FActionContext& Context)
     const FString ParamName = GetJsonStringField(Context.Payload, TEXT("parameterName"), TEXT("MCP_AudioSpectrumDataInterface"));
     return FinishDataInterfaceAction(Context, System, TEXT("AudioSpectrum"), ParamName, AddDataInterfaceUserParameter(System, ParamName, UNiagaraDataInterfaceAudioSpectrum::StaticClass()), TEXT("Added Audio Spectrum data interface."), TEXT("Audio Spectrum DI added."));
 }
+#endif
 
 static bool AddCollisionQueryDI(FActionContext& Context)
 {
@@ -105,7 +107,9 @@ bool HandleDataInterfaceAction(FActionContext& Context, const FString& SubAction
     if (SubAction == TEXT("add_skeletal_mesh_data_interface")) return AddSkeletalMeshDI(Context);
     if (SubAction == TEXT("add_static_mesh_data_interface")) return AddStaticMeshDI(Context);
     if (SubAction == TEXT("add_spline_data_interface")) return AddSplineDI(Context);
+#if MCP_HAS_NIAGARA_AUDIOSPECTRUM_DI
     if (SubAction == TEXT("add_audio_spectrum_data_interface")) return AddAudioSpectrumDI(Context);
+#endif
     if (SubAction == TEXT("add_collision_query_data_interface")) return AddCollisionQueryDI(Context);
     return false;
 }
